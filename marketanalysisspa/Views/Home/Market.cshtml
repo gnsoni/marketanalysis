@@ -440,25 +440,35 @@
                 return;
             }
 
+            // Escape values before embedding them in HTML/attributes. A raw
+            // '<' or quote in a symbol/name (e.g. "A & B", names with
+            // apostrophes) could otherwise corrupt the row markup and hide
+            // the name line entirely.
+            const escHtml = s => String(s ?? '')
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
             let html = '';
             for (const item of items) {
                 const sym  = item.symbol || '';
                 const name = item.longname || item.shortname || '';
                 const exch = item.exchDisp || item.exchange || '';
+                const symJs  = escHtml(sym);
+                const nameJs = escHtml(name);
                 html += `<div class="search-result-item px-2 py-2 border-bottom" style="cursor:pointer"
-                              onclick="loadStock('${sym.replace(/'/g,"\\'")  }','${name.replace(/'/g,"\\'").replace(/"/g,'&quot;')}')">
+                              onclick="loadStock('${symJs}','${nameJs}')">
                            <div class="d-flex align-items-center">
                              <div class="icon icon-shape icon-xs bg-gradient-primary shadow-primary rounded-circle me-2 flex-shrink-0">
                                <i class="fas fa-chart-line text-white opacity-10" style="font-size:0.55rem"></i>
                              </div>
                              <div style="min-width:0;flex:1 1 0">
-                               <div class="text-sm font-weight-bolder text-primary text-truncate">${sym}</div>
-                               <div class="text-xs text-secondary text-truncate">${name}</div>
-                               <div class="text-xxs opacity-6">${exch}</div>
+                               <div class="text-sm font-weight-bolder text-primary text-truncate">${symJs}</div>
+                               <div class="text-xs text-secondary text-truncate">${nameJs}</div>
+                               <div class="text-xxs text-secondary opacity-6">${escHtml(exch)}</div>
                              </div>
                              <button class="btn btn-sm btn-icon-only text-success mb-0 flex-shrink-0"
                                      title="Add to portfolio"
-                                     onclick="event.stopPropagation(); addToListing('${sym.replace(/'/g,"\\'")}','${name.replace(/'/g,"\\'").replace(/"/g,'&quot;')}', this)">
+                                     onclick="event.stopPropagation(); addToListing('${symJs}','${nameJs}', this)">
                                <i class="fas fa-plus"></i>
                              </button>
                            </div>
