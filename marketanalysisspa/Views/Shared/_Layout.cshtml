@@ -25,6 +25,14 @@
       <img src="/img/marketanalysis-mark.svg" class="navbar-brand-img sidebar-brand-icon" alt="MarketAnalysis logo" />
       <span class="ms-2 font-weight-bold text-sm">MarketAnalysis</span>
     </a>
+    <div class="d-flex px-3 pb-2 gap-2">
+      <a class="btn btn-sm w-50 @(ViewContext.RouteData.Values["action"] as string == "Index" ? "btn-outline-primary" : "btn-outline-secondary")" href="/" title="Portfolio">
+        <i class="fas fa-briefcase me-1"></i>Portfolio
+      </a>
+      <a class="btn btn-sm w-50 @(ViewContext.RouteData.Values["action"] as string == "Market" ? "btn-outline-primary" : "btn-outline-secondary")" href="/Home/Market" title="Market charts">
+        <i class="fas fa-chart-line me-1"></i>Market
+      </a>
+    </div>
   </div>
   <hr class="horizontal dark mt-0 mb-2" />
 
@@ -106,7 +114,7 @@
             window.doSearch = function() {
                 const val = document.getElementById('searchInput')?.value?.trim();
                 if (val) {
-                    window.location.href = '/?q=' + encodeURIComponent(val);
+                    window.location.href = '/Home/Market?q=' + encodeURIComponent(val);
                 }
             };
         }
