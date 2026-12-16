@@ -17,7 +17,16 @@ namespace MarketAnalysis.Controllers
             _environment = environment;
         }
 
+        /// <summary>
+        /// Landing page: user's portfolio (stored in a browser cookie),
+        /// rendered as cards with live quotes fetched client-side.
+        /// </summary>
         public IActionResult Index() => View();
+
+        /// <summary>
+        /// Market page: the original one-page charting dashboard.
+        /// </summary>
+        public IActionResult Market() => View();
 
         public IActionResult About()
         {

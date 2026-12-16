@@ -48,7 +48,7 @@ html, body {
 #sidenav-main .px-3,
 #sidenav-main .px-2,
 #sidenav-main .pb-3,
-#sidenav-main .btn,
+#sidenav-main .btn:not(.btn-icon-only),
 #sidenav-main .form-control,
 #sidenav-main .form-select {
     margin-left: 0;
