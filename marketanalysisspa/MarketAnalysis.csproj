@@ -8,6 +8,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\marketanalysisyfinance\MarketPlusYFinance.csproj" />
-    <ProjectReference Include="..\MarketAnalysis\MarketPlusAnalysis.csproj" />
+    <ProjectReference Include="..\marketanalysis\MarketPlusAnalysis.csproj" />
   </ItemGroup>
 </Project>
